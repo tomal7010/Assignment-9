@@ -3,6 +3,10 @@ import HomeLayout from "../layouts/HomeLayout";
 import Home from "../pages/Home";
 import Bills from "../pages/Bills/Bills";
 import BillDetail from "../pages/Bills/BillDetail";
+import Profile from "../pages/Profile";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import AuthLayout from "../layouts/AuthLayout";
 
 
 
@@ -22,11 +26,31 @@ const router = createBrowserRouter(
         path:"/bills",
         element: <Bills></Bills>
         },
-        
+
         {
             path:"/billDetail/:id",
             element: <BillDetail></BillDetail>
             },
+
+            {
+                path:"/profile",
+                element: <Profile></Profile>
+                },
+
+                {
+                    path:"/auth",
+                    element: <AuthLayout></AuthLayout>,
+                    children: [
+                        {
+                            path: "/auth/login",
+                            element:<Login></Login>
+                        },
+                        {
+                            path: "/auth/register",
+                            element:<Register></Register>
+                        }
+                    ]
+                    },
 
 
         {

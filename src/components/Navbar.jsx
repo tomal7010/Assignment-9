@@ -7,7 +7,7 @@ const Navbar = () => {
     const links = <>
       <Link to='/'><li className='m-2 link link-hover font-bold'>Home</li></Link>
       <Link to='/bills'><li className='m-2 link link-hover font-bold'>Bills</li></Link>
-      <Link to='/Blog'><li className='m-2 link link-hover font-bold'>Profile</li></Link>
+      <Link to='/profile'><li className='m-2 link link-hover font-bold'>Profile</li></Link>
       
       
     </>
@@ -51,8 +51,8 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end gap-2">
-    <a className="btn bg-blue-700 rounded-full text-amber-50">Register</a>
-    <a className="btn bg-blue-700 rounded-full text-amber-50">Login</a>
+    <Link to='/auth/register' className="btn bg-blue-700 rounded-full text-amber-50">Register</Link>
+    <Link to='/auth/login' className="btn bg-blue-700 rounded-full text-amber-50">Login</Link>
   </div>
 </div>
     );

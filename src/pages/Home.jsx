@@ -1,4 +1,5 @@
 import React, {  useEffect, useState } from 'react';
+import { Link } from 'react-router';
 
 
 
@@ -208,7 +209,7 @@ const Home = () => {
       {/* Call to Action */}
       <section className="px-6 py-10 text-center bg-gray-100">
         <h2 className="text-2xl font-bold mb-2">Start Paying Your Bills Today</h2>
-        <button className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Register</button>
+       <Link to='/auth/register'><button className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 cursor-pointer">Register</button></Link>
       </section>
 
       
