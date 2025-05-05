@@ -1,0 +1,75 @@
+[
+    {
+      "id": 1,
+      "bill_type": "Electricity",
+      "icon": "/src/assets/desco.png",
+      "organization": "DESCO",
+      "amount": 1930,
+      "due_date": "2025-06-10",
+      "paid": false
+    },
+    {
+      "id": 2,
+      "bill_type": "Gas",
+      "icon": "/src/assets/titas.png",
+      "organization": "Tista",
+      "amount": 1950,
+      "due_date": "2025-06-12",
+      "paid": false
+    },
+    {
+      "id": 3,
+      "bill_type": "Internet",
+      "icon": "/src/assets/link3.png",
+      "organization": "Link3",
+      "amount": 1500,
+      "due_date": "2025-06-15",
+      "paid": false
+    },
+    {
+      "id": 4,
+      "bill_type": "Water",
+      "icon": "/src/assets/wasa.png",
+      "organization": "WASA",
+      "amount": 1000,
+      "due_date": "2025-06-08",
+      "paid": false
+    },
+    {
+      "id": 5,
+      "bill_type": "Tuition",
+      "icon": "/src/assets/maple College.png",
+      "organization": "Maple College",
+      "amount": 3500,
+      "due_date": "2025-06-05",
+      "paid": false
+    },
+    {
+      "id": 6,
+      "bill_type": "Credit_card",
+      "icon": "/src/assets/ebl.png",
+      "organization": "Eastern Bank Ltd",
+      "amount": 4200,
+      "due_date": "2025-06-20",
+      "paid": false
+    },
+    {
+      "id": 7,
+      "bill_type": "Electricity",
+      "icon": "/src/assets/pdb.png",
+      "organization": "PDB",
+      "amount": 1875,
+      "due_date": "2025-06-18",
+      "paid": false
+    },
+    {
+      "id": 8,
+      "bill_type": "Gas",
+      "icon": "/src/assets/bgdcl.png",
+      "organization": "BGDCL",
+      "amount": 1690,
+      "due_date": "2025-06-14",
+      "paid": false
+    }
+  ]
+  
