@@ -8,6 +8,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AuthLayout from "../layouts/AuthLayout";
 import PrivateRoute from "../provider/PrivateRoute";
+import UpdateProfile from "../pages/UpdateProfile";
 
 
 
@@ -62,6 +63,10 @@ const router = createBrowserRouter(
                         }
                     ]
                     },
+                    {
+                        path:"/update-profile",
+                        element: <UpdateProfile></UpdateProfile>
+                        },
 
 
         {

@@ -28,9 +28,6 @@ const Navbar = () => {
     return (
         <div className="navbar   max-w-7xl mx-auto   ">
 
-{/* SHOW NAVBAR EMAIL */}
-<div>{user && user.email}</div>
-{/* SHOW NAVBAR EMAIL */}
 
 
   <div className="navbar-start">
