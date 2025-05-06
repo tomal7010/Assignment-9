@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import Footer from '../../components/Footer';
+import Navbar from '../../components/Navbar';
 
 const BillDetail = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [bill, setBill] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
   const [balance, setBalance] = useState(10000);
@@ -20,7 +23,7 @@ const BillDetail = () => {
 
   const handlePay = () => {
     if (isPaid) {
-      toast.warn('Already Paid!');
+      //toast.warn('Already Paid!');
       return;
     }
 
@@ -31,7 +34,14 @@ const BillDetail = () => {
 
     setIsPaid(true);
     setBalance(prev => prev - bill.amount);
-    toast.success('Payment Successful!');
+    //toast.success('Payment Successful!');
+
+
+    setTimeout(() => {
+      navigate('/bills'); // ✅ Auto redirect after toast
+    }, 2000);
+
+
   };
 
   if (!bill) return (
@@ -47,6 +57,10 @@ const BillDetail = () => {
   );
 
   return (
+
+    <div>
+
+      <Navbar></Navbar>
 
     <div className="p-10">
       <ToastContainer position="top-center" autoClose={2000} />
@@ -75,7 +89,8 @@ const BillDetail = () => {
           </button>
         </div>
       </div>
-      <button><Link to='/bills'><li className='m-2 link link-hover font-bold'>Back to all Bills</li></Link></button>
+      </div>
+      <Footer></Footer>
     </div>
   );
 };

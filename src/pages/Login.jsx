@@ -1,16 +1,29 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 
+
+
 const Login = () => {
+  
+
   const {signIn, googleSignIn}= use(AuthContext);
   const navigate = useNavigate();//
+
+
+  const [error, setError] = useState('');
+
+
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
     //console.log({ email, password});
+
+    setError('');
+
+
     signIn(email, password)
     .then (result=>{
       const user = result.user;
@@ -18,10 +31,10 @@ const Login = () => {
       navigate('/');
     })
     .catch((error) => {
-      const errorCode = error.code;
-      const errorMessage = error.message;
-      alert(errorCode, errorMessage);
+      setError(error.message); // ✅ Show error in form
     });
+   
+    
   }
 
 
@@ -33,9 +46,10 @@ const Login = () => {
       console.log(user);
       navigate('/');
     })
-    .catch(error =>{
-      alert(error)
-    })
+    .catch((error) => {
+      setError(error.message); // ✅ Show error in form
+    });
+    
 
   }
 
@@ -59,6 +73,9 @@ const Login = () => {
 
           <label className="label">Password</label>
           <input name='password' type="password" className="input" placeholder="Password" />
+
+          {error && <p className="text-red-500 pt-2">Incorrect Your Email & Password</p>}
+
           <div><a className="link link-hover">Forgot password?</a></div>
           <button type='submit' className="btn btn-neutral mt-4">Login</button>
           <p className='font-semibold pt-5'>Don't Have An Account ?{" "} <Link className='text-blue-800' to="/auth/register">Register</Link></p>

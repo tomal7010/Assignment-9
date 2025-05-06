@@ -1,12 +1,12 @@
 import React, { useState, useContext } from 'react';
-import { Link, useNavigate } from 'react-router'; // ✅ fixed from 'react-router' to 'react-router-dom'
+import { Link, useNavigate } from 'react-router'; 
 import { AuthContext } from '../provider/AuthProvider';
-import { updateProfile } from 'firebase/auth'; // ✅ Add this
+import { updateProfile } from 'firebase/auth'; 
 import { GoogleAuthProvider, signInWithPopup, getAuth } from 'firebase/auth';
 
 
 const Register = () => {
-  const { createUser, setUser } = useContext(AuthContext); // ✅ useContext, not use()
+  const { createUser, setUser } = useContext(AuthContext); 
   const navigate = useNavigate();
   const [error, setError] = useState('');
 
@@ -38,7 +38,12 @@ const Register = () => {
         navigate('/');
       })
       .catch((error) => {
-        setError(error.message);
+        
+        if (error.code === 'auth/email-already-in-use') {
+          setError('This email is already registered. Please use another email.');
+        } else {
+          setError(error.message);
+        }
       });
   };
 

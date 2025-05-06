@@ -2,6 +2,8 @@ import { useContext, useState } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import { updateProfile } from "firebase/auth";
 import { useNavigate } from "react-router";
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 
 const UpdateProfile = () => {
   const { user, setUser } = useContext(AuthContext);
@@ -27,7 +29,10 @@ const UpdateProfile = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
+    <div>
+        <Navbar></Navbar>
+
+    <div className="flex justify-center items-center p-5">
       <div className="card w-full max-w-md bg-base-100 shadow-xl p-6">
         <h2 className="text-2xl font-semibold text-center mb-4">Update Profile</h2>
         <form onSubmit={handleUpdate}>
@@ -52,6 +57,8 @@ const UpdateProfile = () => {
           <button type="submit" className="btn btn-neutral w-full mt-4">Update Information</button>
         </form>
       </div>
+      </div>
+      <Footer></Footer>
     </div>
   );
 };

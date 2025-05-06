@@ -8,9 +8,9 @@ const Navbar = () => {
   const { user, logOut } = use(AuthContext);
 
   const handleLogOut = () =>{
-    console.log("successfully log out")
+    //console.log("successfully log out")
     logOut().then(() => {
-      alert("Log-out successful.")
+      //alert("Log-out successful.")
     }).catch((error) => {
       console.log(error);
     });
@@ -70,12 +70,20 @@ const Navbar = () => {
 
 {user ? ( 
 
-
-<Link to='/profile'>
-<img
+<div>
+       <div>
+       <div className="dropdown dropdown-end">
+  <div tabIndex={0} role="button" className="cursor-pointer m-1"><img
       src="/src/assets/profileicon.png"
-      className='w-20 ' />
-</Link>
+      className='w-20 ' /></div>
+  <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+  <li className=' font-bold'>Current Balance : 10000 BDT</li>
+  <li><button onClick={handleLogOut} className="btn bg-blue-700 rounded-full text-amber-50">LogOut</button></li>
+  </ul>
+</div>
+        
+      </div>
+      </div>
 
 ): ( 
 
@@ -83,17 +91,7 @@ const Navbar = () => {
   
   )}
 
-
-
-
-
-
-    {user ? (
-      
-      <button onClick={handleLogOut} className="btn bg-blue-700 rounded-full text-amber-50">LogOut</button>
-
-
-    ): (
+    {user ? (" "): (
 
 <Link to='/auth/login' className="btn bg-blue-700 rounded-full text-amber-50">Login</Link>
 
