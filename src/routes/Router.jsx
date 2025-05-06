@@ -7,6 +7,7 @@ import Profile from "../pages/Profile";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AuthLayout from "../layouts/AuthLayout";
+import PrivateRoute from "../provider/PrivateRoute";
 
 
 
@@ -15,6 +16,8 @@ const router = createBrowserRouter(
     {
     path:"/",
     element: <HomeLayout></HomeLayout>,
+    
+    
     children:[
         {
         path:"",
@@ -24,17 +27,25 @@ const router = createBrowserRouter(
     },
     {
         path:"/bills",
-        element: <Bills></Bills>
+        element: <PrivateRoute>
+            <Bills></Bills>
+        </PrivateRoute>,
+        
         },
 
         {
             path:"/billDetail/:id",
-            element: <BillDetail></BillDetail>
+            element: <PrivateRoute>
+            <BillDetail></BillDetail>
+        </PrivateRoute>,
             },
 
             {
                 path:"/profile",
-                element: <Profile></Profile>
+                element: <PrivateRoute>
+                <Profile></Profile>
+            </PrivateRoute>,
+                
                 },
 
                 {

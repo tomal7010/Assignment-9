@@ -23,6 +23,7 @@ const Register = () => {
       const errorCode = error.code;
       const errorMessage = error.message;
      alert(errorMessage)
+     console.log(errorCode);
       // ..
     });
   };
