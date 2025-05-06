@@ -7,12 +7,17 @@ const Home = () => {
 
 
     const [data, setData] = useState([]);
+    
 
     useEffect(() => {
       fetch('/rating.json') 
         .then(response => response.json())
         .then(json => setData(json));
+        
     }, []);
+
+
+    
 
 
   return (
@@ -192,11 +197,11 @@ const Home = () => {
 
             <div className='grid grid-cols-4 gap-4'>
       {data.map((item, index) => (
-        <div3 key={index} className="bg-gray-100 p-4 rounded">
+        <div key={index} className="bg-gray-100 p-4 rounded">
         <div className="text-2xl">👤</div>
         <h3 className="font-semibold mt-2">{item.name}</h3>
         <p className="text-sm text-gray-500">{item.comment}</p>
-      </div3>
+      </div>
       ))}
     </div>
     </section>

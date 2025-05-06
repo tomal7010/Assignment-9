@@ -1,8 +1,20 @@
-import React from 'react';
+import React, { use } from 'react';
 import billPay from '../assets/billPay logo.png'
 import { Link } from 'react-router';
+import { AuthContext } from '../provider/AuthProvider';
 
 const Navbar = () => {
+
+  const { user, logOut } = use(AuthContext);
+
+  const handleLogOut = () =>{
+    console.log("successfully log out")
+    logOut().then(() => {
+      alert("Log-out successful.")
+    }).catch((error) => {
+      console.log(error);
+    });
+  }
 
     const links = <>
       <Link to='/'><li className='m-2 link link-hover font-bold'>Home</li></Link>
@@ -15,6 +27,12 @@ const Navbar = () => {
 
     return (
         <div className="navbar   max-w-7xl mx-auto   ">
+
+{/* SHOW NAVBAR EMAIL */}
+<div>{user && user.email}</div>
+{/* SHOW NAVBAR EMAIL */}
+
+
   <div className="navbar-start">
     <div className="dropdown">
     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -51,8 +69,43 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end gap-2">
-    <Link to='/auth/register' className="btn bg-blue-700 rounded-full text-amber-50">Register</Link>
-    <Link to='/auth/login' className="btn bg-blue-700 rounded-full text-amber-50">Login</Link>
+
+
+{user ? ( 
+
+
+<Link to='/profile'>
+<img
+      src="/src/assets/profileicon.png"
+      className='w-20 ' />
+</Link>
+
+): ( 
+
+  <Link to='/auth/register' className="btn bg-blue-700 rounded-full text-amber-50">Register</Link>
+  
+  )}
+
+
+
+
+
+
+    {user ? (
+      
+      <button onClick={handleLogOut} className="btn bg-blue-700 rounded-full text-amber-50">LogOut</button>
+
+
+    ): (
+
+<Link to='/auth/login' className="btn bg-blue-700 rounded-full text-amber-50">Login</Link>
+
+      )}
+
+
+
+
+
   </div>
 </div>
     );

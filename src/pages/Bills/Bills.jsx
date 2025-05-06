@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from '../../components/Navbar';
-import { Link } from 'react-router'; // ✅ FIXED: Changed from 'react-router' to 'react-router-dom'
+import { Link } from 'react-router'; 
 import Footer from '../../components/Footer';
 
 const Bills = () => {
+
   const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true); // ✅ ADDED: loading state
+  const [loading, setLoading] = useState(true); 
 
   useEffect(() => {
-    setLoading(true); // ✅ ADDED: Set loading to true before fetch
+    setLoading(true); 
     fetch('/bill.json')
       .then(response => response.json())
       .then(json => {
         setData(json);
-        setLoading(false); // ✅ ADDED: Stop loading when data fetched
+        setLoading(false); 
       });
   }, []);
 
@@ -24,7 +25,7 @@ const Bills = () => {
       <section className="mb-10">
         <h2 className="text-3xl font-bold mb-4 text-center p-6">My Bills</h2>
 
-        {/* ✅ ADDED: Show loading spinner while data is loading */}
+        {/* loading */}
         {loading ? (
           <div className="flex justify-center items-center min-h-[200px]">
             <span className="loading loading-dots loading-xs"></span>
