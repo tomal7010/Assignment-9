@@ -18,12 +18,8 @@ This is a live web application developed for Assignment 9. You can visit the dep
 Below are some of the images used in this project:
 
 <img src="./src/assets/homedefault.PNG" alt="Default Homepage" width="500"/>
-<img src="./src/assets/homedelogin.PNG" alt="Login Homepage" width="500"/>
 <img src="./src/assets/Login.PNG" alt="Login " width="500"/>
-<img src="./src/assets/register.PNG" alt="Register " width="500"/>
-<img src="./src/assets/Bill page.PNG" alt="Bill page " width="500"/>
 <img src="./src/assets/Bill details.PNG" alt="Bill details" width="500"/>
-<img src="./src/assets/Profile.PNG" alt="Profile" width="500"/>
 <img src="./src/assets/Update profile.PNG" alt="Update Profile" width="500"/>
 
 ## 🧰 Technologies Used
