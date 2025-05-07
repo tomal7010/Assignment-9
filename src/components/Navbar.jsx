@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import profileIcon from '../assets/profileicon.png'
 
-const Navbar = () => {
+const Navbar = ({balance}) => {
 
   const { user, logOut } = use(AuthContext);
 
@@ -78,7 +78,7 @@ const Navbar = () => {
       src= {user && user.photoURL ? user.photoURL : profileIcon} 
       className='w-12 rounded-full ' /></div>
   <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-  <li className=' font-bold'>Current Balance : 10000 BDT</li>
+  <li className=' font-bold'>Current Balance : {balance ?? 10000} BDT</li>
   <li><button onClick={handleLogOut} className="btn bg-blue-700 rounded-full text-amber-50">LogOut</button></li>
   </ul>
 </div>

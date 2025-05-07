@@ -23,7 +23,7 @@ const BillDetail = () => {
 
   const handlePay = () => {
     if (isPaid) {
-      //toast.warn('Already Paid!');
+      toast.warn('Already Paid!');
       return;
     }
 
@@ -34,11 +34,11 @@ const BillDetail = () => {
 
     setIsPaid(true);
     setBalance(prev => prev - bill.amount);
-    //toast.success('Payment Successful!');
+    toast.success('Payment Successful!');
 
 
     setTimeout(() => {
-      navigate('/bills'); // ✅ Auto redirect after toast
+      navigate('/bills'); 
     }, 2000);
 
 
@@ -60,7 +60,7 @@ const BillDetail = () => {
 
     <div>
 
-      <Navbar></Navbar>
+<Navbar balance={balance} />
 
     <div className="p-10">
       <ToastContainer position="top-center" autoClose={2000} />
