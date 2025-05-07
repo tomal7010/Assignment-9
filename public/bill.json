@@ -2,7 +2,7 @@
     {
       "id": 1,
       "bill_type": "Electricity",
-      "icon": "/src/assets/desco.png",
+      "icon": "https://i.ibb.co.com/KcWJXmNZ/desco.png",
       "organization": "DESCO",
       "amount": 1930,
       "due_date": "2025-06-10",
@@ -11,7 +11,7 @@
     {
       "id": 2,
       "bill_type": "Gas",
-      "icon": "/src/assets/titas.png",
+      "icon": "https://i.ibb.co.com/xqLBb29D/titas.png",
       "organization": "Tista",
       "amount": 1950,
       "due_date": "2025-06-12",
@@ -20,7 +20,7 @@
     {
       "id": 3,
       "bill_type": "Internet",
-      "icon": "/src/assets/link3.png",
+      "icon": "https://i.ibb.co.com/5WQVqp3V/link3.png",
       "organization": "Link3",
       "amount": 1500,
       "due_date": "2025-06-15",
@@ -29,7 +29,7 @@
     {
       "id": 4,
       "bill_type": "Water",
-      "icon": "/src/assets/wasa.png",
+      "icon": "https://i.ibb.co.com/gLLhnMbt/wasa.png",
       "organization": "WASA",
       "amount": 1000,
       "due_date": "2025-06-08",
@@ -38,7 +38,7 @@
     {
       "id": 5,
       "bill_type": "Tuition",
-      "icon": "/src/assets/maple College.png",
+      "icon": "https://i.ibb.co.com/xSWJVTC8/maple-College.png",
       "organization": "Maple College",
       "amount": 3500,
       "due_date": "2025-06-05",
@@ -47,7 +47,7 @@
     {
       "id": 6,
       "bill_type": "Credit_card",
-      "icon": "/src/assets/ebl.png",
+      "icon": "https://i.ibb.co.com/TqcXH09m/ebl.png",
       "organization": "Eastern Bank Ltd",
       "amount": 4200,
       "due_date": "2025-06-20",
@@ -56,7 +56,7 @@
     {
       "id": 7,
       "bill_type": "Electricity",
-      "icon": "/src/assets/pdb.png",
+      "icon": "https://i.ibb.co.com/Kp44MBFc/pdb.png",
       "organization": "PDB",
       "amount": 1875,
       "due_date": "2025-06-18",
@@ -65,7 +65,7 @@
     {
       "id": 8,
       "bill_type": "Gas",
-      "icon": "/src/assets/bgdcl.png",
+      "icon": "https://i.ibb.co.com/M5GHqQTM/bgdcl.png",
       "organization": "BGDCL",
       "amount": 1690,
       "due_date": "2025-06-14",

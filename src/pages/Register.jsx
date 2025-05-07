@@ -17,7 +17,7 @@ const Register = () => {
     const email = form.email.value;
     const photo = form.photo.value;
     const password = form.password.value;
-    console.log(setUser);
+    //console.log(setUser);
 
     // Password validation
     if (!/(?=.*[a-z])(?=.*[A-Z]).{6,}/.test(password)) {
@@ -55,11 +55,11 @@ const Register = () => {
     signInWithPopup(auth, provider)
       .then((result) => {
         const user = result.user;
-        console.log("Google Login Successful:", user);
+        //console.log("Google Login Successful:", user);
         navigate('/');
       })
       .catch((error) => {
-        console.error("Google Login Error:", error.message);
+        //console.error("Google Login Error:", error.message);
         setError(error.message);
       });
   };

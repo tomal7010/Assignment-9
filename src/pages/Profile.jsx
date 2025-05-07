@@ -1,11 +1,25 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import { Link } from "react-router";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import Loading from "./Loading";
 
 const Profile = () => {
   const { user } = useContext(AuthContext);
+
+  const [loading, setLoading] = useState(true);////
+
+  useEffect(() => {
+    if (user) {
+      
+      setTimeout(() => setLoading(false), 1000);
+    }
+  }, [user]);
+
+  if (loading) {
+    return <Loading />; 
+  }
 
   return (
     <div>

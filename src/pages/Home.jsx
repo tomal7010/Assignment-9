@@ -1,5 +1,24 @@
 import React, {  useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import Loading from './Loading';
+import bannerA from '../assets/billPay banner.png'
+import bannerB from '../assets/banner2.jpg'
+import bannerC from '../assets/banner3.jpg'
+import bannerD from '../assets/banner4.jpg'
+
+import DESCO from '../assets/desco.png'
+import Tista from '../assets/titas.png'
+import Link3 from '../assets/link3.png'
+import WASA from '../assets/wasa.png'
+
+import Electricity from '../assets/electricity.png'
+import Gas from '../assets/gas.png'
+import Internet from '../assets/internet.png'
+import Tuition from '../assets/tuition.png'
+
+import Secure from '../assets/secure-payment.png'
+import Trusted from '../assets/Trusted.png'
+import Manage from '../assets/manage.png'
 
 
 
@@ -7,14 +26,34 @@ const Home = () => {
 
 
     const [data, setData] = useState([]);
+
+    const [loading, setLoading] = useState(true);//////
     
 
-    useEffect(() => {
+    /*useEffect(() => {
       fetch('/rating.json') 
         .then(response => response.json())
-        .then(json => setData(json));
+        .then(json => 
+          setData(json));
         
+    
+        
+    }, []);*/
+
+
+    useEffect(() => {
+      fetch('/rating.json')
+        .then(response => response.json())
+        .then(json => {
+          setData(json);
+          setLoading(false);
+        })
+        .catch(() => setLoading(false));
     }, []);
+  
+    if (loading) {
+      return <Loading />;
+    }
 
 
     
@@ -31,7 +70,7 @@ const Home = () => {
       <div className="carousel w-full h-80">
   <div id="slide1" className="carousel-item relative w-full">
     <img
-      src="/src/assets/billPay banner.png"
+      src={bannerA}
       className="w-full" />
 
 
@@ -53,7 +92,7 @@ const Home = () => {
   </div>
   <div id="slide2" className="carousel-item relative w-full">
     <img
-      src="/src/assets/banner2.jpg"
+      src={bannerB}
       className="w-full" />
 
 
@@ -72,7 +111,7 @@ const Home = () => {
   </div>
   <div id="slide3" className="carousel-item relative w-full">
     <img
-      src="/src/assets/banner3.jpg"
+      src={bannerC}
       className="w-full" />
 
 
@@ -91,7 +130,7 @@ const Home = () => {
   </div>
   <div id="slide4" className="carousel-item relative w-full">
     <img
-      src="/src/assets/banner4.jpg"
+      src={bannerD}
       className="w-full" />
 
 
@@ -119,19 +158,19 @@ const Home = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/desco.png" alt="DESCO" className="w-10 h-10 mb-2" />
+    <img src={DESCO} alt="DESCO" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">DESCO</p>
   </div>
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/titas.png" alt="Tista" className="w-10 h-10 mb-2" />
+    <img src={Tista} alt="Tista" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">Tista</p>
   </div>
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/link3.png" alt="Link3" className="w-10 h-10 mb-2" />
+    <img src={Link3} alt="Link3" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">Link3</p>
   </div>
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/wasa.png" alt="WASA" className="w-10 h-10 mb-2" />
+    <img src={WASA} alt="WASA" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">WASA</p>
   </div>
 </div>
@@ -145,19 +184,19 @@ const Home = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/electricity.png" alt="Electricity" className="w-10 h-10 mb-2" />
+    <img src={Electricity} alt="Electricity" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">Electricity</p>
   </div>
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/gas.png" alt="Gas" className="w-10 h-10 mb-2" />
+    <img src={Gas} alt="Gas" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">Gas</p>
   </div>
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/internet.png" alt="Internet" className="w-10 h-10 mb-2" />
+    <img src={Internet} alt="Internet" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">Internet</p>
   </div>
   <div className="flex flex-col items-center justify-center p-4 bg-gray-100 rounded">
-    <img src="/src/assets/tuition.png" alt="Tuition" className="w-10 h-10 mb-2" />
+    <img src={Tuition} alt="Tuition" className="w-10 h-10 mb-2" />
     <p className="text-sm font-medium">Tuition</p>
   </div>
 </div>
@@ -170,17 +209,17 @@ const Home = () => {
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-12">
         <div>
-          <img src="/src/assets/secure-payment.png" alt="Secure Payments" className="mx-auto w-14 h-14" />
+          <img src={Secure} alt="Secure Payments" className="mx-auto w-14 h-14" />
           <h3 className="text-xl font-semibold mt-3">Secure Payments</h3>
           <p className="text-gray-500 text-sm">Pay your bills securely with encrypted connections.</p>
         </div>
         <div>
-          <img src="/src/assets/Trusted.png" alt="What Our Arena Say" className="mx-auto w-14 h-14" />
+          <img src={Trusted} alt="What Our Arena Say" className="mx-auto w-14 h-14" />
           <h3 className="text-xl font-semibold mt-3">What Our Arena Say</h3>
           <p className="text-gray-500 text-sm">Trusted by thousands across the country.</p>
         </div>
         <div>
-          <img src="/src/assets/manage.png" alt="Manage Your Bills" className="mx-auto w-14 h-14" />
+          <img src={Manage} alt="Manage Your Bills" className="mx-auto w-14 h-14" />
           <h3 className="text-xl font-semibold mt-3">Manage Your Bills</h3>
           <p className="text-gray-500 text-sm">Track, pay, and manage all your utilities in one place.</p>
         </div>

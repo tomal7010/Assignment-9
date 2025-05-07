@@ -13,7 +13,7 @@ const Navbar = () => {
     logOut().then(() => {
       //alert("Log-out successful.")
     }).catch((error) => {
-      console.log(error);
+      //console.log(error);
     });
   }
 

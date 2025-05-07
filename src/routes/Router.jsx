@@ -12,12 +12,12 @@ import UpdateProfile from "../pages/UpdateProfile";
 
 
 
+
 const router = createBrowserRouter(
 [
     {
     path:"/",
     element: <HomeLayout></HomeLayout>,
-    
     
     children:[
         {
