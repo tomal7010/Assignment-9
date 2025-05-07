@@ -78,7 +78,7 @@ const Register = () => {
             <input name='email' type="email" className="input" placeholder="Email" required />
 
             <label className="label">Photo URL</label>
-            <input name='photo' type="text" className="input" placeholder="Photo URL" required />
+            <input name='photo' type="text" className="input" placeholder="Photo URL"  />
 
             <label className="label">Password</label>
             <input name='password' type="password" className="input" placeholder="Password" required />
