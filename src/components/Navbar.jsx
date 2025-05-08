@@ -50,14 +50,14 @@ const Navbar = ({balance}) => {
 
     <div className='gap-2 flex'>
     <figure>
-    <img src={billPay} alt="" srcset="" className='h-12' />
+    <img src={billPay} alt="" srcset="" className='h-12 ' />
     </figure>
-    <a className=" text-2xl font-bold">BillPay</a>
+    <a className=" text-2xl font-bold hidden">BillPay</a>
     </div>
 
   </div>
 
-  <div className="navbar-center hidden lg:flex">
+  <div className="navbar-center hidden lg:flex  ">
     <ul className="menu menu-horizontal px-1">
 
 

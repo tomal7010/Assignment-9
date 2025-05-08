@@ -234,7 +234,7 @@ const Home = () => {
       <section className="mb-10">
         <h2 className="text-2xl font-semibold mb-4 text-center p-6">What Our Users Say</h2>
 
-            <div className='grid grid-cols-4 gap-4'>
+            <div className='grid grid-cols-2 gap-4 lg:grid-cols-4'>
       {data.map((item, index) => (
         <div key={index} className="bg-gray-100 p-4 rounded">
         <div className="text-2xl">👤</div>
