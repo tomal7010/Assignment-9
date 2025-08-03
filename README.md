@@ -1,6 +1,5 @@
-# Assignment 9 - Bill Management website
-
-This is a live web application developed for Assignment 9. You can visit the deployed site here:  
+# Bill Management website
+  
 🔗 **[Live Website](https://my-assignment9.web.app/)**
 
 ## 📌 Features
